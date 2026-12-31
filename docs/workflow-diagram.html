@@ -88,7 +88,7 @@
     .arch-wrap {
       position: relative;
       flex: 1;
-      margin: 28px 0 26px;
+      margin: 20px 0 18px;
       display: grid;
       grid-template-columns: 420px 360px 440px 420px 420px;
       justify-content: space-between;
@@ -262,7 +262,7 @@
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-radius: 16px;
-      padding: 20px 26px;
+      padding: 16px 24px;
       box-shadow: 0 6px 20px -14px rgba(15,23,42,0.12);
     }
     .journey-lbl {
@@ -309,8 +309,54 @@
       flex-shrink: 0;
     }
 
+    .deploy-strip {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .deploy-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4338ca;
+      white-space: nowrap;
+    }
+    .deploy-items {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .dep-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .dep-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
     .ftr {
-      margin-top: 14px;
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       font-size: 13.5px;
@@ -328,7 +374,7 @@
         <img src="../frontend/assets/logo.png" class="hdr-logo" alt="CoProT" />
         <div>
           <div class="hdr-title">CoProT <span>— Complete Architecture &amp; Data Workflow</span></div>
-          <div class="hdr-sub">Frontend (Pure HTML/CSS/JS · :5173)  ⇄  FastAPI REST Backend (:8000)  ⇄  MySQL Database (coprot)</div>
+          <div class="hdr-sub">Vercel Frontend (coprot.vercel.app)  ⇄  Render FastAPI (coprot-api.onrender.com)  ⇄  TiDB Cloud MySQL (:4000 · TLS)</div>
         </div>
       </div>
 
@@ -390,7 +436,7 @@
       <section class="col">
         <div class="col-header c-indigo">
           <span>Frontend Pages</span>
-          <span class="col-num">01 · :5173</span>
+          <span class="col-num">01 · Vercel / :5173</span>
         </div>
 
         <div class="node">
@@ -459,13 +505,14 @@
             <span class="badge b-amber">HTTP</span>
           </div>
           <div class="node-desc">
-            • BASE_URL: <b>auto</b> (local :8000 / prod HTTPS)<br/>
+            • BASE_URL: <b>auto</b> (local :8000 / onrender.com)<br/>
             • Key: <b>coprot-access-token</b><br/>
             • Auto-attaches <b>Authorization: Bearer &lt;JWT&gt;</b><br/>
             • requireAuth() redirects if token missing<br/>
             • logout() clears JWT → <b>index.html</b><br/>
             • Clears token on <b>401</b> expired session<br/>
             • Parses Pydantic error arrays cleanly<br/>
+            • Network error shows real BASE_URL + origin<br/>
             • Detects accidental file:// open
           </div>
         </div>
@@ -489,7 +536,7 @@
           <div class="node-desc">
             theme.css · layout.css · components.css<br/>
             journey.css · auth.css · dashboard.css · profile.css<br/>
-            Unified <b>Consolas</b> font + Indigo/Teal 2-tone palette + Flipkart-style left-half hover reflection.
+            Unified <b>Consolas</b> font + Indigo/Teal 2-tone palette + Flipkart-style left-half hover reflection + dark <b>-webkit-autofill</b> fix.
           </div>
         </div>
 
@@ -516,7 +563,7 @@
       <section class="col">
         <div class="col-header c-teal">
           <span>FastAPI Server</span>
-          <span class="col-num">03 · :8000</span>
+          <span class="col-num">03 · Render / :8000</span>
         </div>
 
         <div class="node amber">
@@ -526,7 +573,7 @@
           </div>
           <div class="node-desc">
             • Mounts user_router, problem_router &amp; <b>/health</b><br/>
-            • CORSMiddleware allows <b>:5173</b> / prod origins<br/>
+            • CORSMiddleware allows <b>:5173</b> &amp; <b>coprot.vercel.app</b><br/>
             • Loads .env (DB_PORT, DB_SSL, JWT_SECRET)<br/>
             • Algorithm: <b>HS256</b> · Expiry: env (60m default)
           </div>
@@ -634,7 +681,7 @@
       <section class="col">
         <div class="col-header c-green">
           <span>MySQL Database</span>
-          <span class="col-num">05 · Storage</span>
+          <span class="col-num">05 · TiDB / MySQL</span>
         </div>
 
         <div class="node green">
@@ -644,7 +691,7 @@
           </div>
           <div class="node-desc">
             • DictCursor returns rows as Python dicts<br/>
-            • Supports <b>DB_PORT</b> &amp; cloud <b>DB_SSL</b><br/>
+            • Supports <b>DB_PORT</b> (4000) &amp; TLS <b>DB_SSL=true</b><br/>
             • get_db() yields per-request connection &amp; auto-closes in finally
           </div>
         </div>
@@ -735,9 +782,21 @@
       </div>
     </section>
 
+    <!-- LIVE PRODUCTION DEPLOYMENT STRIP -->
+    <section class="deploy-strip">
+      <div class="deploy-lbl">Live Production Stack</div>
+      <div class="deploy-items">
+        <span class="dep-pill"><span class="dep-dot" style="background:#0f172a;"></span><b>GitHub</b> · DreamtoProgram/CoProT (Main)</span>
+        <span class="dep-pill"><span class="dep-dot" style="background:#4f46e5;"></span><b>Vercel</b> · coprot.vercel.app (frontend/)</span>
+        <span class="dep-pill"><span class="dep-dot" style="background:#0d9488;"></span><b>Render</b> · coprot-api.onrender.com (/health · /docs)</span>
+        <span class="dep-pill"><span class="dep-dot" style="background:#059669;"></span><b>TiDB Cloud</b> · Serverless MySQL (:4000 · TLS)</span>
+        <span class="dep-pill"><span class="dep-dot" style="background:#d97706;"></span><b>Secrets</b> · .gitignore + .env.example (no .env tracked)</span>
+      </div>
+    </section>
+
     <footer class="ftr">
       <span><strong>CoProT</strong> — Track. Understand. Improve.</span>
-      <span>HD Architecture Diagram (Light Mode · Deployment-ready: /health, DB_SSL, env config, logging)</span>
+      <span>HD Architecture Diagram (Light Mode · Live: Vercel + Render + TiDB Cloud Serverless)</span>
     </footer>
   </div>
 </body>
