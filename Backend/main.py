@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from Backend.routes.problems import router as problem_router
 from Backend.routes.users import router as user_router
 from fastapi.middleware.cors import CORSMiddleware
+from Backend.config import CORS_ORIGINS
 
 
 app = FastAPI(
@@ -11,7 +12,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -21,6 +22,12 @@ app.add_middleware(
 def homePage() -> dict:
     return {
         'message' : 'Welcome User, to your CoProT'
+    }
+
+@app.get('/health')
+def health_check() -> dict:
+    return {
+        'status': 'ok'
     }
 
 app.include_router(problem_router)

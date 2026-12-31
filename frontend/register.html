@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your free CoProT account to track coding problems and patterns." />
+  <title>Create account — CoProT</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+
+  <link rel="stylesheet" href="css/theme.css?v=12" />
+  <link rel="stylesheet" href="css/layout.css?v=12" />
+  <link rel="stylesheet" href="css/components.css?v=13" />
+  <link rel="stylesheet" href="css/auth.css?v=12" />
+</head>
+<body class="app-body hero-glow">
+
+  <div class="app-shell">
+    <!-- Integrated App Topbar -->
+    <header class="app-topbar">
+      <div class="app-topbar-left">
+        <a href="index.html" class="app-brand">
+          <span class="brand-mark">
+            <img src="assets/logo.png" alt="CoProT logo" class="brand-logo-img" />
+          </span>
+          <span class="brand-name">CoProT</span>
+        </a>
+      </div>
+
+      <div class="app-topbar-right">
+        <button id="themeToggle" type="button" class="btn-icon" aria-label="Switch theme" title="Switch theme"></button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="login.html" class="btn btn-ghost btn-sm">Sign in</a>
+      </div>
+    </header>
+
+    <main class="auth-page">
+    <section class="auth-shell" aria-labelledby="registerTitle">
+      <div class="auth-card">
+        <div class="auth-head">
+          <h1 id="registerTitle" class="auth-title">
+            Start your <span class="editorial-mark">ledger</span>.
+          </h1>
+          <p class="auth-subtitle">
+            One private workspace for every platform you practice on.
+          </p>
+        </div>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <div id="authAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+          <div class="auth-field">
+            <label for="regUsername">Username</label>
+            <input
+              id="regUsername"
+              name="username"
+              type="text"
+              class="auth-input"
+              placeholder="e.g. alex"
+              minlength="2"
+              maxlength="100"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="regEmail">Email</label>
+            <input
+              id="regEmail"
+              name="email"
+              type="email"
+              class="auth-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input
+                id="regPassword"
+                name="password"
+                type="password"
+                class="auth-input"
+                placeholder="At least 8 characters"
+                minlength="8"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="pw-toggle"
+                data-toggle-password="regPassword"
+                aria-label="Show password"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </button>
+            </div>
+            <p class="auth-hint">Minimum 8 characters. Hashed securely with Argon2.</p>
+          </div>
+
+          <button id="registerSubmit" type="submit" class="btn btn-primary auth-submit">
+            <span>Create account</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="login.html">Sign in</a>
+        </p>
+      </div>
+    </section>
+    </main>
+
+    <footer class="app-footer">
+      <strong>CoProT</strong> · Track. Understand. Improve.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

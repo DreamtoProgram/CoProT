@@ -1,0 +1,120 @@
+/* =========================================================
+   CoProT — Profile & Settings Styles (profile.html)
+   Pure-black hairline cards matching dashboard & auth pages.
+   ========================================================= */
+
+.profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--border));
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.profile-meta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .profile-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+.profile-card {
+  background: var(--content);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[data-theme="dark"] .profile-card {
+  background: #0f0f14;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 18px 16px;
+  }
+}
+
+.profile-card-head h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.profile-card-head p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.profile-session {
+  margin-top: 16px;
+  background: var(--content);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-theme="dark"] .profile-session {
+  background: #0f0f14;
+}
+
+.profile-session h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.profile-session p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}

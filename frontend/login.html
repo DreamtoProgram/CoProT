@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to CoProT — your private coding problem tracker." />
+  <title>Sign in — CoProT</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+
+  <link rel="stylesheet" href="css/theme.css?v=12" />
+  <link rel="stylesheet" href="css/layout.css?v=12" />
+  <link rel="stylesheet" href="css/components.css?v=13" />
+  <link rel="stylesheet" href="css/auth.css?v=12" />
+</head>
+<body class="app-body hero-glow">
+
+  <div class="app-shell">
+    <!-- Integrated App Topbar -->
+    <header class="app-topbar">
+      <div class="app-topbar-left">
+        <a href="index.html" class="app-brand">
+          <span class="brand-mark">
+            <img src="assets/logo.png" alt="CoProT logo" class="brand-logo-img" />
+          </span>
+          <span class="brand-name">CoProT</span>
+        </a>
+      </div>
+
+      <div class="app-topbar-right">
+        <button id="themeToggle" type="button" class="btn-icon" aria-label="Switch theme" title="Switch theme"></button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="register.html" class="btn btn-ghost btn-sm">Create account</a>
+      </div>
+    </header>
+
+    <main class="auth-page">
+    <section class="auth-shell" aria-labelledby="loginTitle">
+      <div class="auth-card">
+        <div class="auth-head">
+          <h1 id="loginTitle" class="auth-title">
+            Welcome <span class="editorial-mark">back</span>.
+          </h1>
+          <p class="auth-subtitle">
+            Sign in to open your private problem ledger.
+          </p>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div id="authAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+          <div class="auth-field">
+            <label for="loginEmail">Email</label>
+            <input
+              id="loginEmail"
+              name="email"
+              type="email"
+              class="auth-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                class="auth-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="pw-toggle"
+                data-toggle-password="loginPassword"
+                aria-label="Show password"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="loginSubmit" type="submit" class="btn btn-primary auth-submit">
+            <span>Sign in</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          New to CoProT? <a href="register.html">Create your account</a>
+        </p>
+      </div>
+    </section>
+    </main>
+
+    <footer class="app-footer">
+      <strong>CoProT</strong> · Track. Understand. Improve.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>

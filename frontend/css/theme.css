@@ -1,0 +1,144 @@
+/* =========================================================
+   CoProT — Design Tokens, Themes & Base Styles
+   Edit colors here to restyle the entire landing page.
+   ========================================================= */
+
+:root {
+  /* Light theme (default) */
+  --bg: #fafaf8;
+  --content: #f2f2ee;
+  --card: #ffffff;
+  --border: #e3e2dc;
+
+  --fg: #18181b;
+  --muted: #5f6069;
+
+  --primary: #4f46e5;
+  --primary-fg: #ffffff;
+  --accent: #0ea5a4;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+
+  /* Pattern series colors */
+  --chart-1: #4f46e5;
+  --chart-2: #0ea5a4;
+  --chart-3: #d97706;
+  --chart-4: #16a34a;
+  --chart-5: #e11d48;
+
+  /* Surfaces & radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-card:
+    0 1px 0 color-mix(in srgb, var(--fg) 4%, transparent),
+    0 18px 40px -28px color-mix(in srgb, var(--fg) 28%, transparent);
+
+  /* Typography — Developer Consolas stack applied globally */
+  --font-sans: "Consolas", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono", monospace;
+  --font-mono: "Consolas", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --content: #0a0a0d;
+  --card: #0b0b0f;
+  --border: #202026;
+
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+
+  /* Unified 2-tone primary palette (Indigo + Teal) + calm semantic status */
+  --primary: #818cf8;
+  --primary-fg: #000000;
+  --accent: #2dd4bf;
+
+  --success: #34d399;
+  --warning: #eab308;
+  --error: #f87171;
+
+  /* Single-family stepped indigo/teal series (eliminates rainbow clutter) */
+  --chart-1: #818cf8;
+  --chart-2: #6366f1;
+  --chart-3: #2dd4bf;
+  --chart-4: #4f46e5;
+  --chart-5: #52525b;
+
+  --shadow-card:
+    0 1px 0 color-mix(in srgb, var(--fg) 5%, transparent),
+    0 20px 44px -26px rgba(0, 0, 0, 0.95);
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Decorative editorial backdrops */
+.dot-matrix {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--fg) 12%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Pure solid black in dark mode so every page & app shell merges seamlessly */
+.hero-glow {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(640px circle at 18% 20%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 60%),
+    radial-gradient(520px circle at 84% 26%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 58%);
+}
+
+[data-theme="dark"] .hero-glow {
+  background: #000000;
+  background-image: none;
+}
