@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CoProT Workflow Poster (Light Mode)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 2400px;
+      height: 1480px;
+      background: #f6f7f9;
+      color: #0f172a;
+      font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+      overflow: hidden;
+    }
+
+    .poster {
+      position: relative;
+      width: 2400px;
+      height: 1480px;
+      padding: 44px 52px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(900px circle at 12% 10%, rgba(79,70,229,0.06), transparent 60%),
+        radial-gradient(850px circle at 88% 85%, rgba(13,148,136,0.06), transparent 60%),
+        radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px),
+        #f6f7f9;
+      background-size: auto, auto, 32px 32px, auto;
+    }
+
+    /* Header */
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid #dbe1ea;
+    }
+    .hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .hdr-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+    .hdr-title {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .hdr-title span { color: #4f46e5; }
+    .hdr-sub {
+      margin-top: 6px;
+      font-size: 18px;
+      color: #475569;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: #ffffff;
+      border: 1px solid #d7dde7;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 15px;
+      color: #334155;
+      box-shadow: 0 2px 10px -6px rgba(15,23,42,0.12);
+    }
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .leg-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    /* Main 5-column architecture area */
+    .arch-wrap {
+      position: relative;
+      flex: 1;
+      margin: 28px 0 26px;
+      display: grid;
+      grid-template-columns: 420px 360px 440px 420px 420px;
+      justify-content: space-between;
+      align-items: stretch;
+      z-index: 2;
+    }
+
+    .arrows-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 3;
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 0 2px 8px -6px rgba(15,23,42,0.15);
+    }
+    .col-num {
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .c-indigo { border-color: #a5b4fc; color: #4338ca; background: #eef2ff; }
+    .c-amber  { border-color: #fcd34d; color: #92400e; background: #fef9c3; }
+    .c-teal   { border-color: #5eead4; color: #0f766e; background: #f0fdfa; }
+    .c-green  { border-color: #6ee7b7; color: #047857; background: #ecfdf5; }
+    .c-slate  { border-color: #cbd5e1; color: #1e293b; background: #f1f5f9; }
+
+    .node {
+      background: #ffffff;
+      border: 1.5px solid #d5dce6;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 6px 18px -12px rgba(15,23,42,0.14);
+    }
+    .node.indigo { border-color: #a5b4fc; background: linear-gradient(180deg, #f5f7ff, #ffffff 42%); }
+    .node.teal   { border-color: #5eead4; background: linear-gradient(180deg, #f0fdfa, #ffffff 42%); }
+    .node.amber  { border-color: #fcd34d; background: linear-gradient(180deg, #fefce8, #ffffff 42%); }
+    .node.green  { border-color: #6ee7b7; background: linear-gradient(180deg, #ecfdf5, #ffffff 42%); }
+
+    .node-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .node-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .b-indigo { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .b-teal   { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .b-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .b-green  { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+
+    .node-files {
+      font-size: 13px;
+      color: #4f46e5;
+      font-weight: 700;
+    }
+    .node-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .node-desc b { color: #0f172a; }
+
+    .ep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .ep {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .m {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      min-width: 54px;
+      text-align: center;
+    }
+    .m-get  { background: #ccfbf1; color: #0f766e; }
+    .m-post { background: #e0e7ff; color: #4338ca; }
+    .m-put  { background: #fef3c7; color: #b45309; }
+    .m-del  { background: #fee2e2; color: #b91c1c; }
+    .ep-note {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .schema-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .sc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .sc-name { color: #0f172a; font-weight: 700; }
+    .sc-type { color: #475569; font-size: 12px; }
+    .sc-pk   { color: #b45309; font-size: 11px; font-weight: 700; }
+    .sc-fk   { color: #0f766e; font-size: 11px; font-weight: 700; }
+
+    .note-strip {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px dashed #cbd5e1;
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #475569;
+    }
+    .note-strip strong { color: #0f172a; }
+
+    /* Bottom End-to-End Flow Strip */
+    .journey-bar {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px 26px;
+      box-shadow: 0 6px 20px -14px rgba(15,23,42,0.12);
+    }
+    .journey-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0d9488;
+      margin-bottom: 14px;
+    }
+    .steps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .step-box {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #d5dce6;
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .step-n {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 3px;
+    }
+    .step-t {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .step-d {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .step-arr {
+      font-size: 24px;
+      color: #94a3b8;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ftr {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #64748b;
+    }
+    .ftr strong { color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="poster">
+
+    <!-- HEADER -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <img src="../frontend/assets/logo.png" class="hdr-logo" alt="CoProT" />
+        <div>
+          <div class="hdr-title">CoProT <span>— Complete Architecture &amp; Data Workflow</span></div>
+          <div class="hdr-sub">Frontend (Pure HTML/CSS/JS · :5173)  ⇄  FastAPI REST Backend (:8000)  ⇄  MySQL Database (coprot)</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="leg-item"><span class="leg-dot" style="background:#4f46e5;"></span>Auth &amp; JWT Flow</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#0d9488;"></span>Problems / Search / Charts</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#d97706;"></span>Validation &amp; Security</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#059669;"></span>MySQL Persistence</div>
+      </div>
+    </header>
+
+    <!-- 5-COLUMN ARCHITECTURE DIAGRAM -->
+    <main class="arch-wrap">
+
+      <!-- Connecting SVG Arrows Overlay -->
+      <svg class="arrows-svg" viewBox="0 0 2296 1050" preserveAspectRatio="none">
+        <defs>
+          <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+          </marker>
+          <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+          </marker>
+          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+          </marker>
+          <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+          </marker>
+        </defs>
+
+        <!-- Col 1 -> Col 2 (Frontend Pages -> api.js Bridge) -->
+        <path d="M 422 290 C 452 290, 450 185, 480 185" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arrIndigo)" />
+        <path d="M 422 440 C 454 440, 450 220, 480 220" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arrIndigo)" />
+        <path d="M 422 650 C 458 650, 450 265, 480 265" fill="none" stroke="#0d9488" stroke-width="2.8" marker-end="url(#arrTeal)" />
+        <path d="M 422 865 C 460 865, 450 300, 480 300" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrIndigo)" />
+
+        <!-- Col 2 -> Col 3 (api.js -> FastAPI Entry & Routes) -->
+        <path d="M 844 175 C 878 175, 874 165, 906 165" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arrAmber)" />
+        <path d="M 844 225 C 880 225, 874 370, 906 370" fill="none" stroke="#4f46e5" stroke-width="2.8" marker-end="url(#arrIndigo)" />
+        <path d="M 844 275 C 880 275, 872 670, 906 670" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arrTeal)" />
+
+        <!-- Col 3 -> Col 4 (FastAPI Routes -> Schemas / Security / Search) -->
+        <path d="M 1348 340 C 1380 340, 1376 185, 1408 185" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrAmber)" />
+        <path d="M 1348 400 C 1380 400, 1376 385, 1408 385" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arrIndigo)" />
+        <path d="M 1348 615 C 1380 615, 1376 545, 1408 545" fill="none" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arrIndigo)" />
+        <path d="M 1348 705 C 1380 705, 1376 725, 1408 725" fill="none" stroke="#0d9488" stroke-width="2.8" marker-end="url(#arrTeal)" />
+
+        <!-- Col 4 -> Col 5 (Security/Auth/Search -> MySQL Tables) -->
+        <path d="M 1830 395 C 1856 395, 1852 335, 1876 335" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arrGreen)" />
+        <path d="M 1830 550 C 1856 550, 1852 390, 1876 390" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrGreen)" />
+        <path d="M 1830 725 C 1856 725, 1852 635, 1876 635" fill="none" stroke="#059669" stroke-width="2.8" marker-end="url(#arrGreen)" />
+
+        <!-- FK Relationship: problems.user_id -> users.user_id -->
+        <path d="M 2292 590 C 2314 590, 2314 318, 2292 318" fill="none" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrTeal)" />
+      </svg>
+
+      <!-- COLUMN 1: FRONTEND PAGES -->
+      <section class="col">
+        <div class="col-header c-indigo">
+          <span>Frontend Pages</span>
+          <span class="col-num">01 · :5173</span>
+        </div>
+
+        <div class="node">
+          <div class="node-title-row">
+            <span class="node-title">index.html</span>
+            <span class="badge b-amber">Public</span>
+          </div>
+          <div class="node-files">js/journey.js · css/journey.css</div>
+          <div class="node-desc">Hero copy + 4-scene animated flat-vector SVG reel (Grind → Stuck → Log → Master). Links to Sign in &amp; Start free.</div>
+        </div>
+
+        <div class="node indigo">
+          <div class="node-title-row">
+            <span class="node-title">register.html</span>
+            <span class="badge b-indigo">Auth</span>
+          </div>
+          <div class="node-files">js/auth.js · css/auth.css</div>
+          <div class="node-desc">Username, email &amp; password (min 8) form with show/hide eye toggle → calls <b>POST /users/register</b> → redirects to login.</div>
+        </div>
+
+        <div class="node indigo">
+          <div class="node-title-row">
+            <span class="node-title">login.html</span>
+            <span class="badge b-indigo">Auth</span>
+          </div>
+          <div class="node-files">js/auth.js · css/auth.css</div>
+          <div class="node-desc">Calls <b>POST /users/login</b>, saves JWT in localStorage, flags fresh quote in sessionStorage → opens dashboard.</div>
+        </div>
+
+        <div class="node teal">
+          <div class="node-title-row">
+            <span class="node-title">dashboard.html</span>
+            <span class="badge b-teal">Protected</span>
+          </div>
+          <div class="node-files">dashboard.js · charts.js · tour.js</div>
+          <div class="node-desc">
+            • Greeting + italic motivational quote per sign-in<br/>
+            • 4 KPI tiles (Solved, Patterns, Avg Tries, Focus Next)<br/>
+            • 5 Live SVG Charts (Difficulty, Pattern Avg, Platform, 12w Heatmap, 7d Score + Sparkline)<br/>
+            • Topbar Smart Search (200ms debounce)<br/>
+            • Add / Edit / Delete modals + expandable notes<br/>
+            • 6-step Spotlight Walkthrough (? Guide)
+          </div>
+        </div>
+
+        <div class="node indigo">
+          <div class="node-title-row">
+            <span class="node-title">profile.html</span>
+            <span class="badge b-indigo">Protected</span>
+          </div>
+          <div class="node-files">js/profile.js · css/profile.css</div>
+          <div class="node-desc">Monogram avatar, edit username/email, change password (with confirm match), and Sign out → <b>index.html</b>.</div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: CLIENT BRIDGE & ASSETS -->
+      <section class="col">
+        <div class="col-header c-amber">
+          <span>Client Core</span>
+          <span class="col-num">02 · Bridge</span>
+        </div>
+
+        <div class="node amber">
+          <div class="node-title-row">
+            <span class="node-title">js/api.js</span>
+            <span class="badge b-amber">HTTP</span>
+          </div>
+          <div class="node-desc">
+            • BASE_URL: <b>auto</b> (local :8000 / prod HTTPS)<br/>
+            • Key: <b>coprot-access-token</b><br/>
+            • Auto-attaches <b>Authorization: Bearer &lt;JWT&gt;</b><br/>
+            • requireAuth() redirects if token missing<br/>
+            • logout() clears JWT → <b>index.html</b><br/>
+            • Clears token on <b>401</b> expired session<br/>
+            • Parses Pydantic error arrays cleanly<br/>
+            • Detects accidental file:// open
+          </div>
+        </div>
+
+        <div class="node">
+          <div class="node-title-row">
+            <span class="node-title">js/main.js</span>
+            <span class="badge b-indigo">UI</span>
+          </div>
+          <div class="node-desc">
+            • Solid pure-black default theme (<b>coprot-theme-v2</b>) + Light mode toggle<br/>
+            • Shared toast notifications helper
+          </div>
+        </div>
+
+        <div class="node">
+          <div class="node-title-row">
+            <span class="node-title">css/ Design System</span>
+            <span class="badge b-teal">7 files</span>
+          </div>
+          <div class="node-desc">
+            theme.css · layout.css · components.css<br/>
+            journey.css · auth.css · dashboard.css · profile.css<br/>
+            Unified <b>Consolas</b> font + Indigo/Teal 2-tone palette + Flipkart-style left-half hover reflection.
+          </div>
+        </div>
+
+        <div class="node">
+          <div class="node-title-row">
+            <span class="node-title">assets/</span>
+            <span class="badge b-green">Brand</span>
+          </div>
+          <div class="node-desc">
+            • logo.png (512×512 transparent)<br/>
+            • favicon.png (64×64 transparent)<br/>
+            Blends cleanly on dark &amp; light modes.
+          </div>
+        </div>
+
+        <div class="note-strip">
+          <strong>Client Storage:</strong><br/>
+          • localStorage: JWT token, theme, last quote idx, tour-done flag<br/>
+          • sessionStorage: pick-new-quote flag
+        </div>
+      </section>
+
+      <!-- COLUMN 3: FASTAPI SERVER & ROUTES -->
+      <section class="col">
+        <div class="col-header c-teal">
+          <span>FastAPI Server</span>
+          <span class="col-num">03 · :8000</span>
+        </div>
+
+        <div class="node amber">
+          <div class="node-title-row">
+            <span class="node-title">main.py &amp; config.py</span>
+            <span class="badge b-amber">Entry</span>
+          </div>
+          <div class="node-desc">
+            • Mounts user_router, problem_router &amp; <b>/health</b><br/>
+            • CORSMiddleware allows <b>:5173</b> / prod origins<br/>
+            • Loads .env (DB_PORT, DB_SSL, JWT_SECRET)<br/>
+            • Algorithm: <b>HS256</b> · Expiry: env (60m default)
+          </div>
+        </div>
+
+        <div class="node indigo">
+          <div class="node-title-row">
+            <span class="node-title">routes/users.py</span>
+            <span class="badge b-indigo">/users</span>
+          </div>
+          <div class="ep-list">
+            <div class="ep"><span class="m m-post">POST</span><span>/users/register</span><span class="ep-note">public</span></div>
+            <div class="ep"><span class="m m-post">POST</span><span>/users/login</span><span class="ep-note">→ JWT</span></div>
+            <div class="ep"><span class="m m-get">GET</span><span>/users/me</span><span class="ep-note">auth</span></div>
+            <div class="ep"><span class="m m-put">PUT</span><span>/users/me/profile</span><span class="ep-note">auth</span></div>
+            <div class="ep"><span class="m m-put">PUT</span><span>/users/me/password</span><span class="ep-note">auth</span></div>
+          </div>
+        </div>
+
+        <div class="node teal">
+          <div class="node-title-row">
+            <span class="node-title">routes/problems.py</span>
+            <span class="badge b-teal">/problems</span>
+          </div>
+          <div class="ep-list">
+            <div class="ep"><span class="m m-post">POST</span><span>/problems/</span><span class="ep-note">create</span></div>
+            <div class="ep"><span class="m m-get">GET</span><span>/problems/</span><span class="ep-note">list all</span></div>
+            <div class="ep"><span class="m m-get">GET</span><span>/problems/search?q=</span><span class="ep-note">smart</span></div>
+            <div class="ep"><span class="m m-get">GET</span><span>/problems/{id}</span><span class="ep-note">single</span></div>
+            <div class="ep"><span class="m m-put">PUT</span><span>/problems/{id}</span><span class="ep-note">update</span></div>
+            <div class="ep"><span class="m m-del">DELETE</span><span>/problems/{id}</span><span class="ep-note">remove</span></div>
+          </div>
+          <div class="node-desc" style="margin-top:4px;">Every query strictly filters by <b>WHERE user_id = %s</b> (multi-user isolation). <b>/search</b> is registered before <b>/{id}</b>.</div>
+        </div>
+
+        <div class="note-strip">
+          <strong>Key Safeguards:</strong><br/>
+          • 200 [] on empty ledger (no 404)<br/>
+          • Ownership check before UPDATE<br/>
+          • db.rollback() + logging on errors<br/>
+          • Parameterized SQL (%s) everywhere
+        </div>
+      </section>
+
+      <!-- COLUMN 4: SCHEMAS, SECURITY & SMART SEARCH -->
+      <section class="col">
+        <div class="col-header c-slate">
+          <span>Logic &amp; Security</span>
+          <span class="col-num">04 · Core</span>
+        </div>
+
+        <div class="node amber">
+          <div class="node-title-row">
+            <span class="node-title">schemas/</span>
+            <span class="badge b-amber">Pydantic</span>
+          </div>
+          <div class="node-files">user.py · problem.py</div>
+          <div class="node-desc">
+            • Validates UserCreate (email, min 8 pw), UserLogin, ProfileUpdate, PasswordChange<br/>
+            • ProblemCreate &amp; ProblemUpdate (all 9 editable optional fields)<br/>
+            • Typed response models filter outputs
+          </div>
+        </div>
+
+        <div class="node indigo">
+          <div class="node-title-row">
+            <span class="node-title">utils/security.py</span>
+            <span class="badge b-indigo">Crypto</span>
+          </div>
+          <div class="node-desc">
+            • <b>Argon2</b> password hashing via pwdlib (recommended)<br/>
+            • verify_password() constant-time check<br/>
+            • create_access_token(user_id) signs HS256 JWT with sub + exp
+          </div>
+        </div>
+
+        <div class="node indigo">
+          <div class="node-title-row">
+            <span class="node-title">utils/auth.py</span>
+            <span class="badge b-indigo">Guard</span>
+          </div>
+          <div class="node-desc">
+            • FastAPI <b>HTTPBearer()</b> dependency<br/>
+            • Decodes &amp; verifies JWT signature &amp; expiry<br/>
+            • Fetches current user from DB → returns 401 if invalid/missing
+          </div>
+        </div>
+
+        <div class="node teal">
+          <div class="node-title-row">
+            <span class="node-title">utils/search.py</span>
+            <span class="badge b-teal">Smart</span>
+          </div>
+          <div class="node-desc">
+            • Separator normalization (linked-list == linked list)<br/>
+            • Singular/plural stem (strings ↔ string)<br/>
+            • Word-boundary check for short terms (dp, ll, bs)<br/>
+            • <b>17 DSA synonym groups</b> &amp; aliases (linked list → circular/doubly/floyd)<br/>
+            • Relevance-ranked results returned top-first
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 5: MYSQL DATABASE -->
+      <section class="col">
+        <div class="col-header c-green">
+          <span>MySQL Database</span>
+          <span class="col-num">05 · Storage</span>
+        </div>
+
+        <div class="node green">
+          <div class="node-title-row">
+            <span class="node-title">database/connection.py</span>
+            <span class="badge b-green">PyMySQL</span>
+          </div>
+          <div class="node-desc">
+            • DictCursor returns rows as Python dicts<br/>
+            • Supports <b>DB_PORT</b> &amp; cloud <b>DB_SSL</b><br/>
+            • get_db() yields per-request connection &amp; auto-closes in finally
+          </div>
+        </div>
+
+        <div class="node green">
+          <div class="node-title-row">
+            <span class="node-title">Table: users</span>
+            <span class="badge b-green">schema.sql</span>
+          </div>
+          <div class="schema-cols">
+            <div class="sc-row"><span class="sc-name">user_id</span><span class="sc-pk">PK · AUTO_INC</span></div>
+            <div class="sc-row"><span class="sc-name">username</span><span class="sc-type">VARCHAR(100)</span></div>
+            <div class="sc-row"><span class="sc-name">email</span><span class="sc-type">VARCHAR(255) UNIQUE</span></div>
+            <div class="sc-row"><span class="sc-name">password_hash</span><span class="sc-type">VARCHAR(255) Argon2</span></div>
+            <div class="sc-row"><span class="sc-name">created_at</span><span class="sc-type">TIMESTAMP</span></div>
+          </div>
+        </div>
+
+        <div class="node green">
+          <div class="node-title-row">
+            <span class="node-title">Table: problems</span>
+            <span class="badge b-green">ON DELETE CASCADE</span>
+          </div>
+          <div class="schema-cols">
+            <div class="sc-row"><span class="sc-name">problem_id</span><span class="sc-pk">PK · AUTO_INC</span></div>
+            <div class="sc-row"><span class="sc-name">user_id</span><span class="sc-fk">FK → users.user_id</span></div>
+            <div class="sc-row"><span class="sc-name">problem_name</span><span class="sc-type">VARCHAR(300)</span></div>
+            <div class="sc-row"><span class="sc-name">platform · topic</span><span class="sc-type">VARCHAR(50/100)</span></div>
+            <div class="sc-row"><span class="sc-name">difficulty · attempts</span><span class="sc-type">VARCHAR · INT</span></div>
+            <div class="sc-row"><span class="sc-name">has_universal_pattern</span><span class="sc-type">BOOLEAN</span></div>
+            <div class="sc-row"><span class="sc-name">pattern_name · notes</span><span class="sc-type">VARCHAR · TEXT</span></div>
+            <div class="sc-row"><span class="sc-name">solved_date · created_at</span><span class="sc-type">DATE · TIMESTAMP</span></div>
+          </div>
+        </div>
+
+        <div class="note-strip">
+          <strong>Strict Isolation:</strong><br/>
+          Deleting a user cascades their problems. Users can never read or modify another user's rows.
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM END-TO-END FLOW STRIP -->
+    <section class="journey-bar">
+      <div class="journey-lbl">End-to-End Request &amp; User Journey</div>
+      <div class="steps-row">
+        <div class="step-box">
+          <div class="step-n">STEP 01</div>
+          <div class="step-t">Open Landing</div>
+          <div class="step-d">index.html plays 4-scene reel</div>
+        </div>
+        <span class="step-arr">→</span>
+        <div class="step-box">
+          <div class="step-n">STEP 02</div>
+          <div class="step-t">Register</div>
+          <div class="step-d">Argon2 hash → INSERT users</div>
+        </div>
+        <span class="step-arr">→</span>
+        <div class="step-box">
+          <div class="step-n">STEP 03</div>
+          <div class="step-t">Sign In</div>
+          <div class="step-d">HS256 JWT stored locally</div>
+        </div>
+        <span class="step-arr">→</span>
+        <div class="step-box">
+          <div class="step-n">STEP 04</div>
+          <div class="step-t">Dashboard Load</div>
+          <div class="step-d">GET /users/me + /problems/</div>
+        </div>
+        <span class="step-arr">→</span>
+        <div class="step-box">
+          <div class="step-n">STEP 05</div>
+          <div class="step-t">Smart Search</div>
+          <div class="step-d">GET /search?q= ranked</div>
+        </div>
+        <span class="step-arr">→</span>
+        <div class="step-box">
+          <div class="step-n">STEP 06</div>
+          <div class="step-t">CRUD Sync</div>
+          <div class="step-d">POST/PUT/DELETE commit DB</div>
+        </div>
+        <span class="step-arr">→</span>
+        <div class="step-box">
+          <div class="step-n">STEP 07</div>
+          <div class="step-t">Live Analytics</div>
+          <div class="step-d">5 Charts + 7d Score + Tour</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ftr">
+      <span><strong>CoProT</strong> — Track. Understand. Improve.</span>
+      <span>HD Architecture Diagram (Light Mode · Deployment-ready: /health, DB_SSL, env config, logging)</span>
+    </footer>
+  </div>
+</body>
+</html>

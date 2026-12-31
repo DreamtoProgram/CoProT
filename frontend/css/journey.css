@@ -1,0 +1,32 @@
+/* =========================================================
+   CoProT — Seamless Borderless Hero Journey Animation
+   Pure large flat-vector SVG floating directly on #000000.
+   ========================================================= */
+
+.journey-stage {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+.journey-ambient {
+  position: absolute;
+  inset: -10% -6%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(22px);
+  background-image:
+    radial-gradient(55% 55% at 50% 48%, rgba(99, 102, 241, 0.16), transparent 70%),
+    radial-gradient(38% 42% at 78% 36%, rgba(45, 212, 191, 0.1), transparent 70%);
+}
+
+.journey-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}

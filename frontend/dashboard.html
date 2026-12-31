@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CoProT Dashboard — track, filter, and analyze your solved coding problems." />
+  <title>Dashboard — CoProT</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+
+  <link rel="stylesheet" href="css/theme.css?v=12" />
+  <link rel="stylesheet" href="css/layout.css?v=12" />
+  <link rel="stylesheet" href="css/components.css?v=13" />
+  <link rel="stylesheet" href="css/auth.css?v=12" />
+  <link rel="stylesheet" href="css/dashboard.css?v=12" />
+</head>
+<body class="app-body hero-glow">
+
+  <div class="app-shell">
+    <!-- Integrated Compact App Topbar -->
+    <header class="app-topbar">
+      <div class="app-topbar-left">
+        <a href="dashboard.html" class="app-brand">
+          <span class="brand-mark">
+            <img src="assets/logo.png" alt="CoProT logo" class="brand-logo-img" />
+          </span>
+          <span class="brand-name">CoProT</span>
+        </a>
+
+        <nav class="app-nav" aria-label="Dashboard navigation">
+          <a href="dashboard.html" class="app-nav-link is-active">Dashboard</a>
+          <a href="profile.html" class="app-nav-link">Profile</a>
+        </nav>
+      </div>
+
+      <div class="app-topbar-right">
+        <div class="topbar-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            class="topbar-search-input"
+            placeholder="Search problems..."
+            aria-label="Search problems"
+          />
+        </div>
+        <button id="startTourBtn" type="button" class="btn-icon" aria-label="Chart walkthrough" title="Quick chart guide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.6-2.4 2-2.4 3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="17" r="1" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="themeToggle" type="button" class="btn-icon" aria-label="Switch theme" title="Switch theme"></button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm">Sign out</button>
+      </div>
+    </header>
+
+    <main class="dash-page">
+      <div class="dash-container">
+
+      <!-- Page Header -->
+      <div class="dash-head">
+        <div>
+          <h1 id="dashGreeting" class="dash-title">
+            Your <span class="editorial-mark">ledger</span>.
+          </h1>
+          <p id="dashMotivation" class="dash-subtitle"></p>
+        </div>
+
+        <button id="openAddBtn" type="button" class="btn btn-primary">+ Add Problem</button>
+      </div>
+
+      <!-- 4-Tile KPI Strip -->
+      <section class="kpi-grid" aria-label="Performance overview">
+        <div class="kpi-card">
+          <span class="kpi-label">Solved</span>
+          <span id="kpiSolved" class="kpi-value">0</span>
+          <span class="kpi-meta">Total logged problems</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Patterns</span>
+          <span id="kpiPatterns" class="kpi-value kpi-value-accent">0</span>
+          <span class="kpi-meta">Unique universal patterns</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Avg tries</span>
+          <span id="kpiAvgTries" class="kpi-value kpi-value-teal">0.0×</span>
+          <span class="kpi-meta">Across all problems</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Focus next</span>
+          <span id="kpiFocus" class="kpi-value-focus">—</span>
+          <span id="kpiFocusMeta" class="kpi-meta">Log a patterned problem</span>
+        </div>
+      </section>
+
+      <!-- Interactive Analytics Charts (Row 1: 3 breakdown charts, Row 2: consistency & daily activity) -->
+      <section id="chartsGrid" class="analytics-section" style="display: none;" aria-label="Problem analytics charts">
+        <div class="charts-grid">
+          <div id="chartDifficultyCard" class="chart-card">
+            <div class="chart-head">
+              <span class="chart-title">Difficulty Split</span>
+              <span class="chart-hint">Click to filter</span>
+            </div>
+            <div id="chartDifficulty"></div>
+          </div>
+
+          <div id="chartPatternsCard" class="chart-card">
+            <div class="chart-head">
+              <span class="chart-title">Avg Tries by Pattern</span>
+              <span class="chart-hint">Click to filter</span>
+            </div>
+            <div id="chartPatterns"></div>
+          </div>
+
+          <div id="chartPlatformsCard" class="chart-card">
+            <div class="chart-head">
+              <span class="chart-title">By Platform</span>
+              <span class="chart-hint">Click to filter</span>
+            </div>
+            <div id="chartPlatforms"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-bottom">
+          <div id="chartHeatmapCard" class="chart-card">
+            <div class="chart-head">
+              <span class="chart-title">Consistency (Last 12 Weeks)</span>
+              <span id="streakSummary" class="streak-summary"></span>
+            </div>
+            <div id="chartHeatmap"></div>
+          </div>
+
+          <div id="chartScoreCard" class="chart-card">
+            <div class="chart-head">
+              <span class="chart-title">Performance Score (vs Last 7 Days)</span>
+              <span id="dailySummary" class="chart-hint">Live prediction</span>
+            </div>
+            <div id="chartDaily"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problems Ledger Card with Compact Inline Filters -->
+      <section class="ledger-shell" aria-label="Solved problems ledger">
+        <div class="ledger-topbar">
+          <span class="chart-title">Solved Ledger</span>
+          <div class="filter-row">
+            <select id="filterDifficulty" class="filter-select" aria-label="Filter by difficulty">
+              <option value="">All difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+
+            <select id="filterPlatform" class="filter-select" aria-label="Filter by platform">
+              <option value="">All platforms</option>
+            </select>
+
+            <select id="filterPattern" class="filter-select" aria-label="Filter by pattern">
+              <option value="">All patterns</option>
+            </select>
+
+            <button id="clearFiltersBtn" type="button" class="filter-clear" style="display: none;">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div id="ledgerMount">
+          <div class="state-box">
+            <div class="state-title">Loading your ledger...</div>
+            <p class="state-desc">Connecting to your CoProT workspace.</p>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <strong>CoProT</strong> · Track. Understand. Improve.
+    </footer>
+  </div>
+
+  <!-- Add / Edit Problem Modal -->
+  <div id="problemModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="problemModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="problemModalTitle" class="modal-title">Add New Problem</h2>
+          <p id="problemModalSub" class="modal-sub">Record a coding problem in your private ledger.</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="problemForm" class="modal-form" novalidate>
+        <div id="modalAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+        <div class="auth-field">
+          <label for="mName">Problem Name *</label>
+          <input id="mName" type="text" class="auth-input" placeholder="e.g. Longest Substring Without Repeating" required maxlength="300" />
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="auth-field">
+            <label for="mPlatform">Platform *</label>
+            <input id="mPlatform" type="text" class="auth-input" placeholder="e.g. LeetCode" required maxlength="50" />
+          </div>
+          <div class="auth-field">
+            <label for="mDifficulty">Difficulty *</label>
+            <select id="mDifficulty" class="auth-input" required>
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="auth-field">
+            <label for="mTopic">Topic *</label>
+            <input id="mTopic" type="text" class="auth-input" placeholder="e.g. Strings" required maxlength="100" />
+          </div>
+          <div class="auth-field">
+            <label for="mAttempts">Attempts</label>
+            <input id="mAttempts" type="number" min="1" max="100" value="1" class="auth-input" />
+          </div>
+        </div>
+
+        <div class="pattern-box">
+          <label class="checkbox-row" for="mHasPattern">
+            <input id="mHasPattern" type="checkbox" />
+            This problem follows a universal pattern
+          </label>
+          <div id="mPatternWrap" class="pattern-input-wrap" style="display: none;">
+            <input id="mPattern" type="text" class="auth-input" placeholder="e.g. Sliding Window" maxlength="100" />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="mDate">Solved Date</label>
+          <input id="mDate" type="date" class="auth-input" />
+        </div>
+
+        <div class="auth-field">
+          <label for="mNotes">Personal Notes</label>
+          <textarea id="mNotes" rows="3" class="auth-input" placeholder="Approach, edge case, or trick you don't want to forget..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelModalBtn" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+          <button id="modalSubmitBtn" type="submit" class="btn btn-primary btn-sm">Save problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head" style="margin-bottom: 12px;">
+        <div>
+          <h2 id="deleteModalTitle" class="modal-title">Delete problem?</h2>
+          <p class="modal-sub">
+            This will permanently remove <strong id="deleteProblemName" style="color: var(--fg);"></strong> from your ledger.
+          </p>
+        </div>
+        <button id="closeDeleteBtn" type="button" class="modal-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Interactive Chart Walkthrough Overlay -->
+  <div id="tourOverlay" class="tour-overlay" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div id="tourSpotlight" class="tour-spotlight"></div>
+    <div id="tourCard" class="tour-card">
+      <div class="tour-head">
+        <span id="tourStepBadge" class="tour-step-badge">Step 1 of 6</span>
+        <button id="tourSkipBtn" type="button" class="tour-skip">Skip</button>
+      </div>
+      <h3 id="tourTitle" class="tour-title"></h3>
+      <p id="tourBody" class="tour-body"></p>
+      <p id="tourTip" class="tour-tip"></p>
+      <div class="tour-footer">
+        <div id="tourDots" class="tour-dots" aria-hidden="true"></div>
+        <div class="tour-btns">
+          <button id="tourPrevBtn" type="button" class="btn btn-secondary btn-sm">Back</button>
+          <button id="tourNextBtn" type="button" class="btn btn-primary btn-sm">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chartTooltip" class="chart-tooltip" role="tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js?v=5"></script>
+  <script src="js/tour.js?v=1"></script>
+  <script src="js/dashboard.js?v=6"></script>
+</body>
+</html>
