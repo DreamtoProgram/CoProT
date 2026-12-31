@@ -112,7 +112,7 @@ window.CoProT.api = (function () {
         );
       }
       throw new Error(
-        "Cannot reach the CoProT server at http://localhost:8000. Make sure FastAPI is running."
+        `Cannot reach the CoProT server at ${BASE_URL}. Make sure the server is running and CORS allows ${window.location.origin}.`
       );
     }
 
