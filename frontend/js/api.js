@@ -13,7 +13,7 @@ window.CoProT.api = (function () {
   // Switch automatically between local FastAPI and your deployed backend URL.
   // Replace the production URL below after deploying the backend (e.g. Render/Railway).
   const PROD_API_URL =
-    window.COPROT_API_URL || "https://your-backend-url.onrender.com";
+    window.COPROT_API_URL || "https://coprot-api.onrender.com";
 
   const BASE_URL = isLocalHost ? "http://localhost:8000" : PROD_API_URL;
   const TOKEN_KEY = "coprot-access-token";
