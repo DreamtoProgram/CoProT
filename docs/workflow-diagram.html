@@ -109,7 +109,7 @@
     .col {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       z-index: 3;
     }
 
@@ -228,14 +228,14 @@
     .schema-cols {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 13px;
+      gap: 4px;
+      font-size: 12.5px;
     }
     .sc-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -575,7 +575,7 @@
             • Mounts user_router, problem_router &amp; <b>/health</b><br/>
             • CORSMiddleware allows <b>:5173</b> &amp; <b>coprot.vercel.app</b><br/>
             • Loads .env (DB_PORT, DB_SSL, JWT_SECRET)<br/>
-            • Algorithm: <b>HS256</b> · Expiry: env (60m default)
+            • Algorithm: <b>HS256</b> · Access: 60m · Refresh: 90d (env)
           </div>
         </div>
 
@@ -586,10 +586,12 @@
           </div>
           <div class="ep-list">
             <div class="ep"><span class="m m-post">POST</span><span>/users/register</span><span class="ep-note">public</span></div>
-            <div class="ep"><span class="m m-post">POST</span><span>/users/login</span><span class="ep-note">→ JWT</span></div>
+            <div class="ep"><span class="m m-post">POST</span><span>/users/login</span><span class="ep-note">→ JWT + RT</span></div>
+            <div class="ep"><span class="m m-post">POST</span><span>/users/refresh</span><span class="ep-note">rotate</span></div>
+            <div class="ep"><span class="m m-post">POST</span><span>/users/logout</span><span class="ep-note">revoke</span></div>
             <div class="ep"><span class="m m-get">GET</span><span>/users/me</span><span class="ep-note">auth</span></div>
             <div class="ep"><span class="m m-put">PUT</span><span>/users/me/profile</span><span class="ep-note">auth</span></div>
-            <div class="ep"><span class="m m-put">PUT</span><span>/users/me/password</span><span class="ep-note">auth</span></div>
+            <div class="ep"><span class="m m-put">PUT</span><span>/users/me/password</span><span class="ep-note">revokes RT</span></div>
           </div>
         </div>
 
@@ -646,7 +648,8 @@
           <div class="node-desc">
             • <b>Argon2</b> password hashing via pwdlib (recommended)<br/>
             • verify_password() constant-time check<br/>
-            • create_access_token(user_id) signs HS256 JWT with sub + exp
+            • create_access_token(user_id) signs HS256 JWT with sub + exp<br/>
+            • Opaque refresh token (<b>SHA-256</b> hashed) + single-use rotation
           </div>
         </div>
 
@@ -727,9 +730,22 @@
           </div>
         </div>
 
+        <div class="node green">
+          <div class="node-title-row">
+            <span class="node-title">Table: refresh_tokens</span>
+            <span class="badge b-green">90d · Rotating</span>
+          </div>
+          <div class="schema-cols">
+            <div class="sc-row"><span class="sc-name">token_id</span><span class="sc-pk">PK · AUTO_INC</span></div>
+            <div class="sc-row"><span class="sc-name">user_id</span><span class="sc-fk">FK → users.user_id</span></div>
+            <div class="sc-row"><span class="sc-name">token_hash</span><span class="sc-type">CHAR(64) SHA-256 UNIQUE</span></div>
+            <div class="sc-row"><span class="sc-name">expires_at · revoked_at</span><span class="sc-type">DATETIME</span></div>
+          </div>
+        </div>
+
         <div class="note-strip">
           <strong>Strict Isolation:</strong><br/>
-          Deleting a user cascades their problems. Users can never read or modify another user's rows.
+          Deleting a user cascades problems &amp; tokens. Users can never read or modify another user's rows.
         </div>
       </section>
     </main>
@@ -753,7 +769,7 @@
         <div class="step-box">
           <div class="step-n">STEP 03</div>
           <div class="step-t">Sign In</div>
-          <div class="step-d">HS256 JWT stored locally</div>
+          <div class="step-d">JWT + 90d refresh token</div>
         </div>
         <span class="step-arr">→</span>
         <div class="step-box">

@@ -4,6 +4,7 @@ from Backend.database.connection import get_db
 from Backend.schemas.user import (
     PasswordChange,
     ProfileUpdate,
+    RefreshTokenRequest,
     TokenResponse,
     UserCreate,
     UserLogin,
@@ -12,11 +13,47 @@ from Backend.schemas.user import (
 from Backend.utils.auth import get_current_user
 from Backend.utils.security import (
     create_access_token,
+    generate_refresh_token,
+    get_refresh_token_expiry,
+    get_utc_now_naive,
     hash_password,
+    hash_refresh_token,
     verify_password,
 )
 
 router = APIRouter(prefix="/users", tags=["Users"])
+
+
+def ensure_refresh_tokens_table(cursor) -> None:
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS refresh_tokens (
+            token_id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT NOT NULL,
+            token_hash CHAR(64) NOT NULL UNIQUE,
+            expires_at DATETIME NOT NULL,
+            revoked_at DATETIME NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            CONSTRAINT fk_refresh_tokens_user
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
+                ON DELETE CASCADE
+        )
+        """
+    )
+
+
+def issue_refresh_token(cursor, user_id: int) -> str:
+    raw_token = generate_refresh_token()
+    token_hash = hash_refresh_token(raw_token)
+    expires_at = get_refresh_token_expiry()
+    cursor.execute(
+        """
+        INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
+        VALUES (%s, %s, %s)
+        """,
+        (user_id, token_hash, expires_at),
+    )
+    return raw_token
 
 
 @router.post(
@@ -68,6 +105,7 @@ def user_login(user_data: UserLogin, db=Depends(get_db)):
     cursor = db.cursor()
 
     try:
+        ensure_refresh_tokens_table(cursor)
         cursor.execute(
             """
             SELECT user_id, username, email, password_hash
@@ -77,22 +115,135 @@ def user_login(user_data: UserLogin, db=Depends(get_db)):
             (user_data.email,),
         )
         user = cursor.fetchone()
+
+        # Use one generic message so login does not reveal which field was incorrect.
+        if not user or not verify_password(
+            user_data.password, user["password_hash"]
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password",
+            )
+
+        refresh_token = issue_refresh_token(cursor, user["user_id"])
+        db.commit()
+    except HTTPException:
+        db.rollback()
+        raise
+    except Exception:
+        db.rollback()
+        raise
     finally:
         cursor.close()
 
-    # Use one generic message so login does not reveal which field was incorrect.
-    if not user or not verify_password(
-        user_data.password, user["password_hash"]
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password",
-        )
-
     return {
         "access_token": create_access_token(user["user_id"]),
+        "refresh_token": refresh_token,
         "token_type": "bearer",
     }
+
+
+@router.post("/refresh", response_model=TokenResponse)
+def refresh_access_token(
+    body: RefreshTokenRequest,
+    db=Depends(get_db),
+):
+    cursor = db.cursor()
+    token_hash = hash_refresh_token(body.refresh_token)
+    now = get_utc_now_naive()
+
+    try:
+        ensure_refresh_tokens_table(cursor)
+        cursor.execute(
+            """
+            SELECT token_id, user_id, expires_at, revoked_at
+            FROM refresh_tokens
+            WHERE token_hash = %s
+            """,
+            (token_hash,),
+        )
+        record = cursor.fetchone()
+
+        if (
+            not record
+            or record["revoked_at"] is not None
+            or record["expires_at"] <= now
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Refresh token is invalid or expired. Please sign in again.",
+            )
+
+        cursor.execute(
+            "SELECT user_id FROM users WHERE user_id = %s",
+            (record["user_id"],),
+        )
+        if not cursor.fetchone():
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User not found",
+            )
+
+        # Rotate token: revoke the used refresh token and issue a new one.
+        cursor.execute(
+            """
+            UPDATE refresh_tokens
+            SET revoked_at = %s
+            WHERE token_id = %s AND revoked_at IS NULL
+            """,
+            (now, record["token_id"]),
+        )
+        if cursor.rowcount == 0:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Refresh token was already used. Please sign in again.",
+            )
+
+        new_refresh_token = issue_refresh_token(cursor, record["user_id"])
+        db.commit()
+    except HTTPException:
+        db.rollback()
+        raise
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        cursor.close()
+
+    return {
+        "access_token": create_access_token(record["user_id"]),
+        "refresh_token": new_refresh_token,
+        "token_type": "bearer",
+    }
+
+
+@router.post("/logout", response_model=dict)
+def user_logout(
+    body: RefreshTokenRequest,
+    db=Depends(get_db),
+):
+    cursor = db.cursor()
+    token_hash = hash_refresh_token(body.refresh_token)
+    now = get_utc_now_naive()
+
+    try:
+        ensure_refresh_tokens_table(cursor)
+        cursor.execute(
+            """
+            UPDATE refresh_tokens
+            SET revoked_at = %s
+            WHERE token_hash = %s AND revoked_at IS NULL
+            """,
+            (now, token_hash),
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        cursor.close()
+
+    return {"message": "Signed out successfully."}
 
 
 @router.get("/me", response_model=UserResponse)
@@ -181,6 +332,8 @@ def change_my_password(
                 detail="Your new password must be different from the current password.",
             )
 
+        # Ensure table exists before mutating data (DDL causes implicit commit in MySQL).
+        ensure_refresh_tokens_table(cursor)
         cursor.execute(
             """
             UPDATE users
@@ -191,6 +344,15 @@ def change_my_password(
                 hash_password(password_data.new_password),
                 current_user["user_id"],
             ),
+        )
+        # Revoke all active refresh tokens when password changes.
+        cursor.execute(
+            """
+            UPDATE refresh_tokens
+            SET revoked_at = %s
+            WHERE user_id = %s AND revoked_at IS NULL
+            """,
+            (get_utc_now_naive(), current_user["user_id"]),
         )
         db.commit()
 
