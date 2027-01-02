@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CoProT</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #000000;
+      color: #f4f4f5;
+      font-family: "Consolas", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      line-height: 1.65;
+      padding: 36px 18px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #050507;
+      border: 1px solid #202026;
+      border-radius: 16px;
+      padding: 28px 26px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .updated { color: #a1a1aa; font-size: 13px; margin: 0 0 22px; }
+    h2 { font-size: 16px; color: #818cf8; margin: 22px 0 8px; }
+    p, li { font-size: 14px; color: #d4d4d8; }
+    ul { margin: 6px 0 0; padding-left: 20px; }
+    a { color: #818cf8; }
+    .footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #202026;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="updated">CoProT Web App &amp; Browser Extension · Last updated: January 2027</p>
+
+    <p>
+      CoProT helps users track coding problems they solve across supported platforms.
+      This policy explains what data is collected, how it is used, and how it is protected.
+    </p>
+
+    <h2>1. Data We Collect</h2>
+    <ul>
+      <li><strong>Account information:</strong> Username, email address, and encrypted (Argon2-hashed) password when you register or sign in.</li>
+      <li><strong>Session tokens:</strong> A short-lived JWT access token and a hashed rotating refresh token stored in your browser's extension storage to keep you signed in. Your raw password is never stored in the extension.</li>
+      <li><strong>Problem metadata:</strong> When you solve a problem on LeetCode, GeeksforGeeks, or Codeforces and click <strong>Add</strong>, the extension sends the problem name, platform, difficulty, topic tags, attempt count, and solved date to your CoProT account.</li>
+    </ul>
+
+    <h2>2. How We Use Your Data</h2>
+    <ul>
+      <li>To authenticate your account and keep your session active.</li>
+      <li>To save solved problems and display analytics on your personal CoProT dashboard.</li>
+      <li>We do <strong>not</strong> sell, rent, or share your data with advertisers or third parties.</li>
+    </ul>
+
+    <h2>3. Supported Websites &amp; Storage</h2>
+    <p>
+      The CoProT extension only runs on LeetCode, GeeksforGeeks, and Codeforces problem/submission pages,
+      and communicates strictly with <code>https://coprot-api.onrender.com</code>.
+      Problems are saved only after you explicitly click <strong>Add</strong>.
+    </p>
+
+    <h2>4. Data Deletion &amp; Control</h2>
+    <p>
+      You can sign out at any time from the extension popup (which revokes your session token and clears local tokens),
+      and you can edit or delete any saved problem from your CoProT dashboard.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      For any privacy questions or data deletion requests, contact:
+      <a href="mailto:official.kunal1001@gmail.com">official.kunal1001@gmail.com</a>
+    </p>
+
+    <p class="footer"><strong>CoProT</strong> · Track. Understand. Improve.</p>
+  </main>
+</body>
+</html>
