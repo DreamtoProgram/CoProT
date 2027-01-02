@@ -4,6 +4,7 @@ from Backend.routes.users import router as user_router
 from fastapi.middleware.cors import CORSMiddleware
 from Backend.config import CORS_ORIGINS
 
+print("DEBUG CORS_ORIGINS:", repr(CORS_ORIGINS))
 
 app = FastAPI(
     title = "CoProT",
